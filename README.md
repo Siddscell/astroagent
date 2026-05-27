@@ -3,13 +3,48 @@
 A complete full-stack AI astrologer built with LangGraph, FastAPI, and React. AstroAgent provides accurate birth chart computation (via Kerykeion/Swiss Ephemeris), daily transit analysis, and answers astrology questions using a RAG knowledge base.
 
 ## Quick Start
+
+### 1. Clone & Setup
 ```bash
-git clone <repo-url> && cd AstroAgent
-python -m venv backend/venv && source backend/venv/bin/activate && pip install -r backend/requirements.txt
-echo "GROQ_API_KEY=your_key" > backend/.env && python -m rag.vectorstore --build
-cd frontend && npm install && npm run build
+git clone https://github.com/Siddscell/astroagent.git
+cd astroagent
 ```
-*(Run `uvicorn api.main:app --app-dir backend --port 8000` for backend, and `npm run preview` in frontend)*
+
+### 2. Backend
+```bash
+cd backend
+
+# Create and activate virtual environment
+python -m venv venv
+venv\Scripts\activate          # Windows
+# source venv/bin/activate     # Mac/Linux
+
+# Install dependencies
+pip install -r requirements.txt
+
+# Configure environment
+copy .env.example .env
+# Open .env and add your GROQ_API_KEY
+
+# Build the RAG knowledge base (one-time setup)
+python -m rag.vectorstore --build
+
+# Start the backend server
+uvicorn api.main:app --reload --port 8000
+```
+
+### 3. Frontend
+```bash
+# In a new terminal
+cd frontend
+npm install
+npm run dev
+```
+
+### 4. Open the app
+Visit **http://localhost:5173**
+
+> **Get a free Groq API key** at [console.groq.com](https://console.groq.com) — no credit card required.
 
 ## Architecture
 
