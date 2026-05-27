@@ -1,0 +1,13 @@
+langchain>=0.3
+langgraph>=0.2
+langchain-groq>=0.1
+fastapi>=0.115
+uvicorn>=0.32
+kerykeion>=5.12
+geopy>=2.4
+timezonefinder>=6.5
+faiss-cpu>=1.8
+sentence-transformers>=3.0
+python-dotenv>=1.0
+sse-starlette>=2.0
+pydantic>=2.0

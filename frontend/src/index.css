@@ -1,0 +1,258 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/*  CSS Custom Properties                                              */
+/* ------------------------------------------------------------------ */
+:root {
+  --color-void: #05030f;
+  --color-deep: #0a0618;
+  --color-surface: #110d24;
+  --color-border: #1e1535;
+  --color-border-glow: #2d1f55;
+  --color-gold: #c9a84c;
+  --color-gold-dim: #8a6f30;
+  --color-lavender: #9b8ec4;
+  --color-lavender-dim: #5c5280;
+  --color-text-primary: #f0ede6;
+  --color-text-secondary: #9b8ec4;
+  --color-text-muted: #4a4268;
+  --color-user-bubble: #1a1040;
+  --color-ai-bubble: #0d0920;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Base resets                                                        */
+/* ------------------------------------------------------------------ */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    background: var(--color-void);
+    color: var(--color-text-primary);
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(201, 168, 76, 0.25);
+    color: var(--color-text-primary);
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  Star-field background                                              */
+/* ------------------------------------------------------------------ */
+.star-field {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.star-field::before,
+.star-field::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.star-field::before {
+  background-image:
+    radial-gradient(1px 1px at 10% 15%, rgba(240,237,230,0.6) 50%, transparent 100%),
+    radial-gradient(1px 1px at 25% 45%, rgba(240,237,230,0.4) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 50% 10%, rgba(201,168,76,0.5) 50%, transparent 100%),
+    radial-gradient(1px 1px at 65% 65%, rgba(240,237,230,0.35) 50%, transparent 100%),
+    radial-gradient(1px 1px at 80% 30%, rgba(240,237,230,0.5) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 90% 80%, rgba(155,142,196,0.4) 50%, transparent 100%),
+    radial-gradient(1px 1px at 15% 75%, rgba(240,237,230,0.3) 50%, transparent 100%),
+    radial-gradient(1px 1px at 35% 90%, rgba(240,237,230,0.45) 50%, transparent 100%),
+    radial-gradient(1.5px 1.5px at 70% 50%, rgba(201,168,76,0.35) 50%, transparent 100%),
+    radial-gradient(1px 1px at 45% 30%, rgba(240,237,230,0.3) 50%, transparent 100%),
+    radial-gradient(1px 1px at 55% 85%, rgba(240,237,230,0.4) 50%, transparent 100%),
+    radial-gradient(1px 1px at 5% 50%, rgba(155,142,196,0.3) 50%, transparent 100%),
+    radial-gradient(1.2px 1.2px at 85% 15%, rgba(240,237,230,0.35) 50%, transparent 100%),
+    radial-gradient(1px 1px at 40% 60%, rgba(240,237,230,0.3) 50%, transparent 100%),
+    radial-gradient(1px 1px at 95% 45%, rgba(201,168,76,0.3) 50%, transparent 100%);
+}
+
+/* Subtle indigo radial glow at top-center */
+.star-field::after {
+  background: radial-gradient(ellipse 60% 40% at 50% 0%, rgba(45,31,85,0.25) 0%, transparent 70%);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Glassmorphism card                                                 */
+/* ------------------------------------------------------------------ */
+.glass-card {
+  background: rgba(17, 13, 36, 0.8);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-border-glow);
+  border-radius: 12px;
+  transition: border-color 300ms ease;
+}
+
+.glass-card:hover {
+  border-color: rgba(45, 31, 85, 0.8);
+}
+
+/* ------------------------------------------------------------------ */
+/*  Custom scrollbar                                                   */
+/* ------------------------------------------------------------------ */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-border-glow);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-lavender-dim);
+}
+
+/* Firefox */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-border-glow) transparent;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Animated ellipsis for tool activity                                */
+/* ------------------------------------------------------------------ */
+@keyframes ellipsis {
+  0%   { content: ''; }
+  25%  { content: '.'; }
+  50%  { content: '..'; }
+  75%  { content: '...'; }
+  100% { content: ''; }
+}
+
+.animated-ellipsis::after {
+  content: '';
+  animation: ellipsis 1.5s steps(4) infinite;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Gold-underline input style                                         */
+/* ------------------------------------------------------------------ */
+.input-gold {
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--color-border);
+  border-radius: 0;
+  padding: 0.75rem 0;
+  color: var(--color-text-primary);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.95rem;
+  width: 100%;
+  transition: border-color 300ms ease, box-shadow 300ms ease;
+  outline: none;
+}
+
+.input-gold:focus {
+  border-bottom-color: var(--color-gold);
+  box-shadow: 0 2px 8px rgba(201, 168, 76, 0.15);
+}
+
+.input-gold::placeholder {
+  color: var(--color-text-muted);
+}
+
+.input-gold::-webkit-calendar-picker-indicator {
+  filter: invert(0.7) sepia(0.5) hue-rotate(10deg);
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Markdown prose overrides                                           */
+/* ------------------------------------------------------------------ */
+.prose-astro h1,
+.prose-astro h2,
+.prose-astro h3 {
+  font-family: 'Cormorant Garamond', serif;
+  color: var(--color-gold);
+  font-weight: 400;
+  margin-top: 1em;
+  margin-bottom: 0.5em;
+}
+
+.prose-astro h1 { font-size: 1.5rem; }
+.prose-astro h2 { font-size: 1.25rem; }
+.prose-astro h3 { font-size: 1.1rem; }
+
+.prose-astro p {
+  margin-bottom: 0.75em;
+  line-height: 1.7;
+}
+
+.prose-astro ul,
+.prose-astro ol {
+  padding-left: 1.25em;
+  margin-bottom: 0.75em;
+}
+
+.prose-astro li {
+  margin-bottom: 0.25em;
+}
+
+.prose-astro strong {
+  color: var(--color-gold);
+  font-weight: 600;
+}
+
+.prose-astro em {
+  color: var(--color-lavender);
+  font-style: italic;
+}
+
+.prose-astro code {
+  background: rgba(17, 13, 36, 0.6);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-size: 0.9em;
+  color: var(--color-lavender);
+}
+
+.prose-astro blockquote {
+  border-left: 2px solid var(--color-gold-dim);
+  padding-left: 1em;
+  margin-left: 0;
+  color: var(--color-text-secondary);
+  font-style: italic;
+}
+
+/* ------------------------------------------------------------------ */
+/*  Page transitions                                                   */
+/* ------------------------------------------------------------------ */
+.phase-enter {
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.phase-active {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 400ms ease, transform 400ms ease;
+}
+
+.phase-exit {
+  opacity: 0;
+  transform: translateY(-16px);
+  transition: opacity 300ms ease, transform 300ms ease;
+  pointer-events: none;
+}
